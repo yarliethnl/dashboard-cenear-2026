@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full bg-slate-50">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Ejecutivo CENEAR (Datos actualizados al 25/11/2026)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="h-full text-slate-800 dark:text-slate-100 dark:bg-slate-900 transition-colors duration-200">
+    <div class="min-h-full flex flex-col">
+
+        <!-- Navbar / Header -->
+        <header class="bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 sticky top-0 z-30 transition-colors">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between h-16 items-center">
+                    <div class="flex items-center space-x-3">
+                        <div class="p-2.5 bg-gradient-to-tr from-emerald-600 to-teal-500 text-white rounded-xl shadow-md">
+                            <i data-lucide="layout-dashboard" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h1 class="text-xl font-extrabold bg-gradient-to-r from-emerald-600 to-sky-600 bg-clip-text text-transparent">
+                                    CENEAR 2026
+                                </h1>
+                                <span class="px-2.5 py-0.5 text-xs font-semibold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 rounded-full flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                                    Corte al 25/11/2026
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Dashboard Ejecutivo por Núcleo Tecnológico • Datos actualizados al 25/11/2026</p>
+                        </div>
+                    </div>
+
+                    <!-- Botón de Modo Oscuro -->
+                    <div class="flex items-center space-x-3">
+                        <button id="themeToggleBtn" onclick="toggleTheme()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600 transition">
+                            <i id="themeIcon" data-lucide="moon" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+            
+            <!-- Banner Núcleo Predominante -->
+            <div class="relative overflow-hidden bg-gradient-to-r from-emerald-800 via-emerald-700 to-teal-700 text-white rounded-3xl p-6 sm:p-8 shadow-xl">
+                <div class="absolute -right-10 -bottom-10 opacity-15 pointer-events-none">
+                    <i data-lucide="sprout" class="w-80 h-80"></i>
+                </div>
+                <div class="relative z-10 max-w-3xl">
+                    <div class="flex flex-wrap items-center gap-2 mb-3">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md text-xs font-semibold text-emerald-200 border border-white/20">
+                            <i data-lucide="award" class="w-4 h-4 text-amber-300"></i>
+                            Núcleo Con Mayor Impacto
+                        </div>
+                        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-950/40 backdrop-blur-md text-xs font-medium text-emerald-100 border border-emerald-400/30">
+                            <i data-lucide="calendar" class="w-3.5 h-3.5 text-emerald-300"></i>
+                            Datos actualizados al 25/11/2026
+                        </div>
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-2">
+                        Agropecuario lidera la actividad global de CENEAR 2026
+                    </h2>
+                    <p class="text-emerald-100 text-sm sm:text-base leading-relaxed mb-6">
+                        Representa ampliamente el volumen operativo registrado con un <strong class="text-white font-bold">77.0%</strong> de las referencias, el <strong class="text-white font-bold">61.1%</strong> de las horas impartidas y el <strong class="text-white font-bold">59.8%</strong> del total de matrículas.
+                    </p>
+                    <div class="grid grid-cols-3 gap-3 sm:gap-6 bg-black/20 backdrop-blur-md rounded-2xl p-4 border border-white/10">
+                        <div class="text-center">
+                            <span class="block text-xs text-emerald-200">Referencias</span>
+                            <span class="text-lg sm:text-2xl font-black">77 <span class="text-xs font-normal text-emerald-300">(77.0%)</span></span>
+                        </div>
+                        <div class="text-center border-x border-white/10">
+                            <span class="block text-xs text-emerald-200">Horas</span>
+                            <span class="text-lg sm:text-2xl font-black">3,259 <span class="text-xs font-normal text-emerald-300">(61.1%)</span></span>
+                        </div>
+                        <div class="text-center">
+                            <span class="block text-xs text-emerald-200">Matrículas</span>
+                            <span class="text-lg sm:text-2xl font-black">609 <span class="text-xs font-normal text-emerald-300">(59.8%)</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KPI Cards Section -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- KPI 1 -->
+                <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md transition">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Referencias</p>
+                            <h3 class="text-3xl font-extrabold text-slate-900 dark:text-white mt-2">100</h3>
+                        </div>
+                        <div class="p-3 bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 rounded-2xl">
+                            <i data-lucide="bookmark" class="w-6 h-6"></i>
+                        </div>
+                    </div>
+                    <div class="mt-4 text-xs text-slate-500 dark:text-slate-400 flex items-center">
+                        <span class="text-emerald-600 dark:text-emerald-400 font-semibold mr-1">77</span> en Agropecuario
+                    </div>
+                </div>
+
+                <!-- KPI 2 -->
+                <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md transition">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Horas</p>
+                            <h3 class="text-3xl font-extrabold text-slate-900 dark:text-white mt-2">5,335</h3>
+                        </div>
+                        <div class="p-3 bg-sky-50 dark:bg-sky-950 text-sky-600 dark:text-sky-400 rounded-2xl">
+                            <i data-lucide="clock" class="w-6 h-6"></i>
+                        </div>
+                    </div>
+                    <div class="mt-4 text-xs text-slate-500 dark:text-slate-400 flex items-center">
+                        <span class="text-sky-600 dark:text-sky-400 font-semibold mr-1">3,259</span> h en Agropecuario
+                    </div>
+                </div>
+
+                <!-- KPI 3 -->
+                <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md transition">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Matrículas</p>
+                            <h3 class="text-3xl font-extrabold text-slate-900 dark:text-white mt-2">1,019</h3>
+                        </div>
+                        <div class="p-3 bg-purple-50 dark:bg-purple-950 text-purple-600 dark:text-purple-400 rounded-2xl">
+                            <i data-lucide="users" class="w-6 h-6"></i>
+                        </div>
+                    </div>
+                    <div class="mt-4 text-xs text-slate-500 dark:text-slate-400 flex items-center">
+                        <span class="text-purple-600 dark:text-purple-400 font-semibold mr-1">609</span> estudiantes matriculados
+                    </div>
+                </div>
+
+                <!-- KPI 4 -->
+                <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md transition">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Núcleos Totales</p>
+                            <h3 class="text-3xl font-extrabold text-slate-900 dark:text-white mt-2">3</h3>
+                        </div>
+                        <div class="p-3 bg-amber-50 dark:bg-amber-950 text-amber-600 dark:text-amber-400 rounded-2xl">
+                            <i data-lucide="boxes" class="w-6 h-6"></i>
+                        </div>
+                    </div>
+                    <div class="mt-4 text-xs text-slate-500 dark:text-slate-400 flex items-center">
+                        Sectores técnicos evaluados
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gráficos Interactivos -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Gráfico de Barras Multieje (2 Cols) -->
+                <div class="lg:col-span-2 bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col justify-between">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                        <div>
+                            <h3 class="text-base font-bold text-slate-900 dark:text-white">Comparativa Multimétrica por Núcleo</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Comparación de Referencias, Matrículas y Horas • Datos actualizados al 25/11/2026</p>
+                        </div>
+                        <div class="inline-flex rounded-lg bg-slate-100 dark:bg-slate-700 p-1 text-xs">
+                            <span class="px-2.5 py-1 rounded-md font-medium bg-white dark:bg-slate-800 shadow-sm text-slate-800 dark:text-white">General</span>
+                        </div>
+                    </div>
+                    <div class="relative w-full h-80">
+                        <canvas id="multiBarChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Gráfico de Dona con Selector de Métrica (1 Col) -->
+                <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h3 class="text-base font-bold text-slate-900 dark:text-white">Distribución %</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Proporción por variable seleccionada</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Botones para cambiar la métrica de la dona -->
+                    <div class="flex rounded-xl bg-slate-100 dark:bg-slate-700/60 p-1 gap-1 mb-4 text-xs font-semibold">
+                        <button onclick="updateDoughnutMetric('referencias')" id="btnRef" class="flex-1 py-1.5 rounded-lg bg-white dark:bg-slate-800 text-slate-800 dark:text-white shadow-sm transition">Ref.</button>
+                        <button onclick="updateDoughnutMetric('horas')" id="btnHoras" class="flex-1 py-1.5 rounded-lg text-slate-500 hover:text-slate-800 dark:hover:text-white transition">Horas</button>
+                        <button onclick="updateDoughnutMetric('matriculas')" id="btnMat" class="flex-1 py-1.5 rounded-lg text-slate-500 hover:text-slate-800 dark:hover:text-white transition">Matrículas</button>
+                    </div>
+
+                    <div class="relative w-full h-64 flex items-center justify-center">
+                        <canvas id="doughnutChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabla Consolidada Interactiva -->
+            <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden">
+                <div class="p-5 border-b border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900 dark:text-white">Tabla Consolidada de Datos</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Desglose exacto de métricas y sus porcentajes de participación • Datos actualizados al 25/11/2026</p>
+                    </div>
+                    <div class="relative w-full sm:w-64">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                            <i data-lucide="search" class="w-4 h-4"></i>
+                        </div>
+                        <input type="text" id="searchInput" onkeyup="filterTable()" placeholder="Buscar núcleo..." class="w-full pl-9 pr-4 py-2 text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 transition">
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 dark:bg-slate-900/50 border-b border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                                <th class="py-4 px-6">Núcleo Tecnológico</th>
+                                <th class="py-4 px-6 text-center">Referencias (%)</th>
+                                <th class="py-4 px-6 text-center">Horas (%)</th>
+                                <th class="py-4 px-6 text-center">Matrículas (%)</th>
+                                <th class="py-4 px-6 text-center">Grado de Participación</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody" class="divide-y divide-slate-200 dark:divide-slate-700 text-sm">
+                            <!-- Inserción dinámica JS -->
+                        </tbody>
+                        <tfoot class="bg-slate-50 dark:bg-slate-900/80 font-bold text-slate-900 dark:text-white border-t border-slate-200 dark:border-slate-700">
+                            <tr>
+                                <td class="py-4 px-6">TOTAL CENEAR (Corte al 25/11/2026)</td>
+                                <td class="py-4 px-6 text-center text-emerald-600 dark:text-emerald-400">100 (100%)</td>
+                                <td class="py-4 px-6 text-center text-sky-600 dark:text-sky-400">5,335 h (100%)</td>
+                                <td class="py-4 px-6 text-center text-purple-600 dark:text-purple-400">1,019 (100%)</td>
+                                <td class="py-4 px-6 text-center text-xs text-slate-400">3 Sectores Evaluados</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-white dark:bg-slate-800 border-t border-slate-200 dark:border-slate-700 py-4 mt-auto">
+            <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-500 dark:text-slate-400">
+                CENEAR 2026 &bull; Dashboard Analítico Consolidado &bull; Datos actualizados al 25/11/2026
+            </div>
+        </footer>
+    </div>
+
+    <!-- Logic Script -->
+    <script>
+        // Datos CENEAR 2026 completos (Corte al 25/11/2026)
+        const cenearData = [
+            {
+                name: 'Agropecuario',
+                referencias: 77,
+                horas: 3259,
+                matriculas: 609,
+                color: '#16a34a',
+                bgClass: 'bg-emerald-500'
+            },
+            {
+                name: 'Comercio y Servicios',
+                referencias: 21,
+                horas: 2036,
+                matriculas: 369,
+                color: '#0284c7',
+                bgClass: 'bg-sky-500'
+            },
+            {
+                name: 'Industria alimentaria',
+                referencias: 2,
+                horas: 40,
+                matriculas: 41,
+                color: '#8b5cf6',
+                bgClass: 'bg-purple-500'
+            }
+        ];
+
+        const TOTALS = {
+            referencias: 100,
+            horas: 5335,
+            matriculas: 1019
+        };
+
+        let multiBarChart = null;
+        let doughnutChart = null;
+        let activeMetric = 'referencias';
+
+        window.onload = function() {
+            lucide.createIcons();
+            renderTable(cenearData);
+            initMultiBarChart();
+            initDoughnutChart();
+        };
+
+        // Renderizar tabla
+        function renderTable(data) {
+            const tbody = document.getElementById('tableBody');
+            tbody.innerHTML = '';
+
+            if (data.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-400">No se encontraron resultados</td></tr>`;
+                return;
+            }
+
+            data.forEach(item => {
+                const refPct = ((item.referencias / TOTALS.referencias) * 100).toFixed(1);
+                const horPct = ((item.horas / TOTALS.horas) * 100).toFixed(1);
+                const matPct = ((item.matriculas / TOTALS.matriculas) * 100).toFixed(1);
+
+                const row = document.createElement('tr');
+                row.className = 'hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors';
+                row.innerHTML = `
+                    <td class="py-4 px-6 font-semibold text-slate-900 dark:text-white flex items-center gap-3">
+                        <span class="w-3 h-3 rounded-full ${item.bgClass}"></span>
+                        ${item.name}
+                    </td>
+                    <td class="py-4 px-6 text-center">
+                        <span class="font-bold text-slate-800 dark:text-slate-200">${item.referencias}</span>
+                        <span class="text-xs text-slate-400 block">(${refPct}%)</span>
+                    </td>
+                    <td class="py-4 px-6 text-center">
+                        <span class="font-bold text-slate-800 dark:text-slate-200">${item.horas.toLocaleString()} h</span>
+                        <span class="text-xs text-slate-400 block">(${horPct}%)</span>
+                    </td>
+                    <td class="py-4 px-6 text-center">
+                        <span class="font-bold text-slate-800 dark:text-slate-200">${item.matriculas}</span>
+                        <span class="text-xs text-slate-400 block">(${matPct}%)</span>
+                    </td>
+                    <td class="py-4 px-6 text-center">
+                        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold ${
+                            item.referencias > 50 
+                            ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400' 
+                            : 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300'
+                        }">
+                            ${item.referencias > 50 ? 'Predominante (Dominante)' : 'Secundario'}
+                        </span>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function filterTable() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = cenearData.filter(d => d.name.toLowerCase().includes(query));
+            renderTable(filtered);
+        }
+
+        // Gráfico Multieje (Referencias, Matrículas en Eje Izquierdo | Horas en Eje Derecho)
+        function initMultiBarChart() {
+            const isDark = document.documentElement.classList.contains('dark');
+            const textColor = isDark ? '#94a3b8' : '#64748b';
+            const gridColor = isDark ? 'rgba(51, 65, 85, 0.4)' : 'rgba(226, 232, 240, 0.8)';
+
+            const ctx = document.getElementById('multiBarChart').getContext('2d');
+            multiBarChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: cenearData.map(d => d.name),
+                    datasets: [
+                        {
+                            label: 'Referencias',
+                            data: cenearData.map(d => d.referencias),
+                            backgroundColor: '#16a34a',
+                            borderRadius: 6,
+                            yAxisID: 'y'
+                        },
+                        {
+                            label: 'Matrículas',
+                            data: cenearData.map(d => d.matriculas),
+                            backgroundColor: '#8b5cf6',
+                            borderRadius: 6,
+                            yAxisID: 'y'
+                        },
+                        {
+                            label: 'Horas',
+                            data: cenearData.map(d => d.horas),
+                            backgroundColor: '#0284c7',
+                            borderRadius: 6,
+                            yAxisID: 'y1'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: { color: textColor, font: { family: 'Inter', size: 12 }, usePointStyle: true }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: textColor, font: { family: 'Inter', weight: '500' } }
+                        },
+                        y: {
+                            type: 'linear',
+                            display: true,
+                            position: 'left',
+                            title: { display: true, text: 'Cantidades (Ref / Mat)', color: textColor },
+                            grid: { color: gridColor },
+                            ticks: { color: textColor }
+                        },
+                        y1: {
+                            type: 'linear',
+                            display: true,
+                            position: 'right',
+                            title: { display: true, text: 'Horas Impartidas', color: textColor },
+                            grid: { drawOnChartArea: false },
+                            ticks: { color: textColor }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Gráfico de Dona
+        function initDoughnutChart() {
+            const isDark = document.documentElement.classList.contains('dark');
+            const textColor = isDark ? '#94a3b8' : '#64748b';
+
+            const ctx = document.getElementById('doughnutChart').getContext('2d');
+            doughnutChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: cenearData.map(d => d.name),
+                    datasets: [{
+                        data: cenearData.map(d => d[activeMetric]),
+                        backgroundColor: cenearData.map(d => d.color),
+                        borderWidth: 2,
+                        borderColor: isDark ? '#1e293b' : '#ffffff',
+                        hoverOffset: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { color: textColor, font: { family: 'Inter', size: 11 }, usePointStyle: true }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const val = context.raw;
+                                    const pct = ((val / TOTALS[activeMetric]) * 100).toFixed(1);
+                                    return ` ${context.label}: ${val.toLocaleString()} (${pct}%)`;
+                                }
+                            }
+                        }
+                    },
+                    cutout: '68%'
+                }
+            });
+        }
+
+        // Cambiar métrica de dona
+        function updateDoughnutMetric(metric) {
+            activeMetric = metric;
+
+            // Actualizar botones estilo
+            ['btnRef', 'btnHoras', 'btnMat'].forEach(id => {
+                const btn = document.getElementById(id);
+                btn.className = "flex-1 py-1.5 rounded-lg text-slate-500 hover:text-slate-800 dark:hover:text-white transition";
+            });
+
+            const activeBtnId = metric === 'referencias' ? 'btnRef' : metric === 'horas' ? 'btnHoras' : 'btnMat';
+            document.getElementById(activeBtnId).className = "flex-1 py-1.5 rounded-lg bg-white dark:bg-slate-800 text-slate-800 dark:text-white shadow-sm font-bold transition";
+
+            if (doughnutChart) {
+                doughnutChart.data.datasets[0].data = cenearData.map(d => d[metric]);
+                doughnutChart.update();
+            }
+        }
+
+        // Modo Oscuro / Claro
+        function toggleTheme() {
+            const html = document.documentElement;
+            const themeIcon = document.getElementById('themeIcon');
+
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                themeIcon.setAttribute('data-lucide', 'moon');
+            } else {
+                html.classList.add('dark');
+                themeIcon.setAttribute('data-lucide', 'sun');
+            }
+
+            lucide.createIcons();
+
+            if (multiBarChart && doughnutChart) {
+                multiBarChart.destroy();
+                doughnutChart.destroy();
+                initMultiBarChart();
+                initDoughnutChart();
+            }
+        }
+    </script>
+</body>
+</html>
